@@ -1,0 +1,21 @@
+name: Check notebooks
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 12 1 * *"  # Monthly, to catch breaking changes in new pandas releases
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt nbclient ipykernel
+      - run: python tools/check_notebooks.py
